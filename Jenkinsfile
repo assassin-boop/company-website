@@ -9,7 +9,7 @@ pipeline {
         DOCKERHUB_USERNAME = 'shinaeeeyoo'
         DOCKERHUB_REPOSITORY = 'company-website'
         DOCKERHUB_CREDENTIAL_ID = 'dockerhub-credentials'
-        GITHUB_REPOSITORY_URL = '' 
+        GITHUB_REPOSITORY_URL = 'https://github.com/assassin-boop/company-website.git' 
         IMAGE_NAME = "${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}"
         CONTAINER_NAME = 'company-website'
     }
