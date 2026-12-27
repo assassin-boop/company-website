@@ -1,4 +1,4 @@
-```groovy
+
 // Jenkinsfile - Project 02
 
 pipeline {
