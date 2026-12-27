@@ -1,3 +1,6 @@
+```groovy
+// Jenkinsfile - Project 02
+
 pipeline {
     agent none
 
@@ -6,21 +9,17 @@ pipeline {
     }
 
     environment {
-        DOCKERHUB_USERNAME = 'shinaeeeyoo'
-        DOCKERHUB_REPOSITORY = 'company-website'
+        DOCKERHUB_USERNAME      = 'shinaeeeyoo'
+        DOCKERHUB_REPOSITORY    = 'company-website'
         DOCKERHUB_CREDENTIAL_ID = 'dockerhub-credentials'
-        GITHUB_REPOSITORY_URL = 'https://github.com/assassin-boop/company-website.git' 
-        IMAGE_NAME = "${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}"
-        CONTAINER_NAME = 'company-website'
+        GITHUB_REPOSITORY_URL   = 'https://github.com/assassin-boop/company-website.git'
+        IMAGE_NAME              = "${DOCKERHUB_USERNAME}/${DOCKERHUB_REPOSITORY}"
+        CONTAINER_NAME          = 'company-website'
     }
 
     stages {
-
-        // PART 1: BUILD SERVER
         stage('Build Server Tasks') {
-            agent {
-                label 'build-server'
-            }
+            agent { label 'build-server' }
 
             stages {
                 stage('Checkout') {
@@ -52,7 +51,6 @@ pipeline {
                         sh 'docker push $IMAGE_NAME:$BUILD_NUMBER'
                         sh 'docker push $IMAGE_NAME:latest'
                     }
-
                     post {
                         always {
                             sh 'docker logout'
@@ -62,11 +60,8 @@ pipeline {
             }
         }
 
-        // PART 2: DEPLOYMENT SERVER
         stage('Deployment Server Tasks') {
-            agent {
-                label 'deploy-server'
-            }
+            agent { label 'deploy-server' }
 
             stages {
                 stage('Check Deployment Server') {
@@ -106,11 +101,11 @@ pipeline {
 
     post {
         success {
-            echo 'Done. Open http://DEPLOYMENT-PUBLIC-IP:9090 in your browser.'
+            echo 'Deployment successful!'
         }
-
         failure {
-            echo 'Failed. Read the Console Output to find the stage that failed.'
+            echo 'Pipeline failed. Check Console Output.'
         }
     }
 }
+```
